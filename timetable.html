@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSchedule | Class Timetable</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen pb-12">
+
+    <header class="p-6 md:p-10 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+            <h1 class="text-3xl font-black tracking-tight text-slate-900">Weekly Schedule</h1>
+            <p id="currentDate" class="text-slate-500 font-medium">Saturday, 18 April 2026</p>
+        </div>
+        <div class="glass border border-white px-6 py-3 rounded-2xl shadow-sm">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Now Happening</span>
+            <div id="nowPlaying" class="text-sm font-bold text-emerald-600">No active classes</div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6">
+        <div class="overflow-x-auto">
+            <div class="inline-block min-w-full align-middle">
+                <div class="grid grid-cols-6 gap-4 min-w-[1000px]">
+                    
+                    <div class="space-y-4">
+                        <div class="h-14 flex items-end pb-2 px-2 text-[10px] font-black text-slate-400 uppercase">Time</div>
+                        <div class="h-32 flex flex-col justify-center text-xs font-bold text-slate-400 border-r border-slate-200">08:00 AM</div>
+                        <div class="h-32 flex flex-col justify-center text-xs font-bold text-slate-400 border-r border-slate-200">10:00 AM</div>
+                        <div class="h-32 flex flex-col justify-center text-xs font-bold text-slate-400 border-r border-slate-200">12:00 PM</div>
+                    </div>
+
+                    <div class="day-column space-y-4" data-day="Monday">
+                        <div class="h-14 flex items-end pb-2 font-bold text-slate-900 border-b-2 border-slate-200">Monday</div>
+                        
+                        <div class="h-32 p-4 rounded-2xl bg-indigo-50 border border-indigo-100 flex flex-col justify-between group hover:shadow-md transition-all">
+                            <div>
+                                <span class="text-[10px] font-black text-indigo-400 uppercase">Math 101</span>
+                                <h4 class="text-sm font-bold text-indigo-900 leading-tight">Advanced Calculus</h4>
+                            </div>
+                            <p class="text-[10px] font-bold text-indigo-400">Room 302</p>
+                        </div>
+
+                        <div class="h-32 p-4 rounded-2xl bg-white border border-slate-100 flex flex-col justify-between opacity-50 italic">
+                            <span class="text-[10px] font-bold text-slate-400">FREE PERIOD</span>
+                        </div>
+                    </div>
+
+                    <div class="day-column space-y-4" data-day="Wednesday">
+                        <div class="h-14 flex items-end pb-2 font-bold text-slate-900 border-b-2 border-slate-200">Wednesday</div>
+                        
+                        <div class="h-32 p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-500 flex flex-col justify-between shadow-sm relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-2">
+                                <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-black text-emerald-600 uppercase">CSC 204</span>
+                                <h4 class="text-sm font-bold text-emerald-900 leading-tight">Data Structures</h4>
+                            </div>
+                            <p class="text-[10px] font-bold text-emerald-600">Lab 04</p>
+                        </div>
+                    </div>
+
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="timetable.js"></script>
+</body>
+</html>
